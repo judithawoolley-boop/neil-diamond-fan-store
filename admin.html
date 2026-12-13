@@ -37,9 +37,9 @@ article button{font-size:13px;margin:8px 0 0;padding:7px 10px}
 <main>
   <section id="gate">
     <h1>Store desk</h1>
-    <p>Demo access only. This browser-based passcode does not protect private information.</p>
+    <p>This browser-based passcode does not protect private information.</p>
     <form id="unlock">
-      <label>Demo passcode<input type="password" required autocomplete="off" id="passcode"></label>
+      <label>Passcode<input type="password" required autocomplete="off" id="passcode"></label>
       <button>Unlock desk</button><output></output>
     </form>
   </section>
@@ -89,7 +89,7 @@ const write = (key, data) => localStorage.setItem(key, JSON.stringify(data));
 const message = (form, text) => form.querySelector('output').textContent = text;
 $('unlock').onsubmit = event => {
   event.preventDefault();
-  if ($('passcode').value !== 'Encore1969') return message(event.target, 'Incorrect demo passcode.');
+  if ($('passcode').value !== 'Encore1969') return message(event.target, 'Incorrect passcode.');
   event.target.reset();
   $('gate').hidden = true;
   $('desk').hidden = false;

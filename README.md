@@ -1,10 +1,10 @@
 # Neil Diamond fan collection
 
-Independent educational demo. Plain HTML, CSS and JavaScript; no build, payment SDK, database or server functions.
+Independent educational project. Plain HTML, CSS and JavaScript; no build, payment SDK, database or server functions.
 
 ### Try the store desk
 
-Open `/admin` directly on the same site as the store. Default demo passcode: **`Encore1969`**. The storefront has no sign-in or link to the desk. The passcode is in the page source and is **not security**. Anyone with browser access can inspect or change the data. Do not use real personal information.
+Open `/admin` directly on the same site as the store. Default passcode: **`Encore1969`**. The storefront has no sign-in or link to the desk. The passcode is in the page source and is **not security**. Anyone with browser access can inspect or change the data. Do not use real personal information.
 
 - Add clothing and accessories with a public HTTPS image or a JPG, PNG or WebP up to 1 MB. Uploaded images are stored as data URLs. If storage fills up, remove a previous addition or use an image link.
 - Add a track with an authorized direct HTTPS audio link. The player limits playback to 30 seconds. Default Apple/iTunes previews require a connection and may be unavailable in some regions. Added items appear before the built-in products and tracks.

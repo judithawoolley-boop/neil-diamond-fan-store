@@ -718,12 +718,12 @@
   <div class="section-head"><span>Fan experiences</span><h3>Meet &amp; Greet</h3></div>
   <form id="request">
     <strong>Request a date</strong>
-    <p>This demo saves requests only in this browser. Nothing goes to the artist or management, and no booking is made. Please use sample details.</p>
+    <p>Requests are saved only in this browser. Nothing goes to the artist or management, and no booking is made. Please use sample details.</p>
     <label>Fan name<input name="fan" required maxlength="80" pattern=".*\S.*" autocomplete="off"></label>
     <label>Email address<input type="email" name="email" required maxlength="160" autocomplete="off"></label>
     <label>Preferred date (optional)<input name="date" type="date"></label>
     <label>Message<textarea name="message" required maxlength="800" rows="3"></textarea></label>
-    <button class="btn btn-dark">Save demo request</button><output></output>
+    <button class="btn btn-dark">Save request</button><output></output>
   </form>
 </section>
 
@@ -763,7 +763,7 @@
 <!-- Checkout Modal -->
 <div class="modal" id="checkout-modal">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
-    <h3 id="checkout-title">Demo checkout · <span id="chk-amount"></span></h3>
+    <h3 id="checkout-title">Checkout preview · <span id="chk-amount"></span></h3>
     <div class="card-marks" aria-label="Visa and Mastercard (display only)">
       <span>VISA</span>
       <span><svg viewBox="0 0 50 30" width="44" role="img" aria-label="Mastercard"><circle fill="#e2212b" cx="16" cy="15" r="14"/><circle fill="#f59d10" cx="34" cy="15" r="14"/><path fill="#ff5f00" d="M25 4.3a14 14 0 0 1 0 21.4 14 14 0 0 1 0-21.4"/></svg></span>
@@ -771,12 +771,12 @@
     <p>Live Visa and Mastercard payments require a real payment processor and are not enabled.</p>
     <div class="wallet">
       <strong>Bitcoin (BTC)</strong>
-      <p>Demo only. Do not send funds.</p>
+      <p>Display only. Do not send funds.</p>
       <code id="btc-address"></code>
       <button id="copy" type="button" hidden>Copy address</button><output id="copy-result"></output>
     </div>
     <div class="checkout-actions">
-      <button id="complete" class="btn" onclick="submitOrder()">Complete demo checkout</button>
+      <button id="complete" class="btn" onclick="submitOrder()">Finish without payment</button>
       <button class="btn btn-dark" onclick="closeCheckout()">Cancel</button>
     </div>
   </div>
@@ -787,7 +787,7 @@
 <footer>
   <p><strong>NEIL DIAMOND — THE LEGACY ARCHIVE</strong></p>
   <p style="margin-top:8px;max-width:650px;margin-inline:auto;">
-    Independent fan tribute &amp; interactive web portfolio. Not affiliated with Neil Diamond, Universal Music Group, or official management. <br>Educational demo. Song previews provided by Apple/iTunes.
+    Independent fan tribute &amp; interactive web portfolio. Not affiliated with Neil Diamond, Universal Music Group, or official management. <br>For educational purposes only. Song previews provided by Apple/iTunes.
   </p>
 </footer>
 
@@ -1252,7 +1252,7 @@ function closeCheckout() {
 function submitOrder() {
   clearCart();
   closeCheckout();
-  showToast('Demo checkout — no payment taken');
+  showToast('No payment taken. No order was placed.');
 }
 
 function refreshWallet() {
@@ -1282,7 +1282,7 @@ byId('request').onsubmit = event => {
     return;
   }
   form.reset();
-  status.textContent = 'Demo request saved in this browser. No booking was made.';
+  status.textContent = 'Request saved in this browser. No booking was made.';
 };
 function menu(open) {
   byId('links').classList.toggle('open',open);
