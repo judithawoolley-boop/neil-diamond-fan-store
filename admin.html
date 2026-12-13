@@ -28,7 +28,11 @@ button:hover{background:#56361b}button:disabled{opacity:.55}
 output{display:block;margin-top:10px;color:#805400;font-weight:600}
 article{border-top:1px solid #dfd4c4;padding:13px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 article button{font-size:13px;margin:8px 0 0;padding:7px 10px}
-#inbox{grid-column:1/-1}
+#inbox,#payments{grid-column:1/-1}
+#payments article{display:flex;gap:12px;align-items:center;flex-wrap:wrap;white-space:normal}
+#payments strong{background:#231b16;color:#f8d685;padding:10px 14px;border-radius:8px;min-width:186px}
+#payments b{margin-right:auto;font-variant-numeric:tabular-nums}
+#payments span{background:#f7efe0;border-radius:40px;padding:5px 12px;font-size:13px;color:#664513}
 @media(max-width:720px){.grid{grid-template-columns:1fr}main{padding-top:24px}}
 </style>
 </head>
@@ -78,6 +82,12 @@ article button{font-size:13px;margin:8px 0 0;padding:7px 10px}
         </form>
       </section>
       <section><h2>Catalog additions</h2><p>Built-in items stay in the store.</p><div id="added"></div></section>
+      <section id="payments">
+        <h2>Card payments</h2>
+        <p>Illustrative records only. These examples are fictional, not customer transactions. No processor is connected and no payments have been taken.</p>
+        <article><strong>Visa · •••• 4242</strong><b>$34.99 USD</b><span>Example · Approved</span></article>
+        <article><strong>Mastercard · •••• 4444</strong><b>$12.50 USD</b><span>Example · Pending</span></article>
+      </section>
       <section id="inbox"><h2>Meet &amp; greet requests</h2><p>Saved on this browser only. No email is sent.</p><div id="entries"></div></section>
     </div>
   </div>

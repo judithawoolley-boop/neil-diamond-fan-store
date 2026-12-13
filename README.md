@@ -8,6 +8,7 @@ Open `/admin` directly on the same site as the store. Default passcode: **`Encor
 
 - Add clothing and accessories with a public HTTPS image or a JPG, PNG or WebP up to 1 MB. Uploaded images are stored as data URLs. If storage fills up, remove a previous addition or use an image link.
 - Add a track with an authorized direct HTTPS audio link. The player limits playback to 30 seconds. Default Apple/iTunes previews require a connection and may be unavailable in some regions. Added items appear before the built-in products and tracks.
+- The **Card payments** panel contains fixed fictional examples of masked processor records. It never reads customer data.
 - Set a **public** Bitcoin address or save an empty field to remove it. The checkout displays the address for copying only. Never enter private keys or send funds. Card symbols are illustrative only. There is no card entry, charge, order, gift code or fulfillment. Real payments require a payment processor and a secure backend.
 - Save a sample Meet & Greet request in the store. Open the desk to view or remove it. No messages or reservations are sent.
 
