@@ -17,6 +17,6 @@ Open `/admin` directly on the same site as the store. Default demo passcode: **`
 
 ### Cloudflare Pages
 
-Connect this GitHub repository with `main` as the production branch. Select **None** for the framework, leave the build command blank and serve the repository root (`/`). `_redirects` rewrites `/admin` to `admin.html`. No secrets are needed on the site.
+Connect this GitHub repository with `main` as the production branch. Select **None** for the framework, leave the build command blank and serve the repository root (`/`). Cloudflare Pages maps `/admin` to `admin.html` automatically. `_redirects` normalizes `/admin/` to `/admin`; an explicit rewrite to the `.html` URL would create a redirect loop. No secrets are needed on the site.
 
 Photography: [Neil Diamond concert photo, Getty Images via uDiscover Music](https://www.udiscovermusic.com/news/neil-diamond-sweet-caroline-fan-video/). Cover art: Apple/iTunes and [Neil Diamond's music catalog](https://www.neildiamond.com/music/). Merchandise photography: Unsplash. Obtain the necessary permissions before any commercial use.
