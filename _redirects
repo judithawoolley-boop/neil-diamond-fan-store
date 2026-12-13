@@ -1,0 +1,3 @@
+# Pages serves /admin from /admin.html automatically. An explicit
+# /admin /admin.html 200 rewrite loops against its .html canonical redirect.
+/admin/ /admin 301
