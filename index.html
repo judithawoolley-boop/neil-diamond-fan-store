@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neil Diamond — The Legacy Archive & Official Fan Collective</title>
+<title>Neil Diamond — Fan Collection · Music, Vinyl &amp; Apparel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -89,46 +89,21 @@
   }
   .nav-cart-btn:hover { background: var(--gold); color: var(--espresso); }
 
-  /* Hero */
-  .hero {
-    position: relative;
-    background:
-      radial-gradient(circle at 50% 35%, rgba(110, 29, 29, 0.35), rgba(18, 16, 14, 0.92)),
-      url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
-    color: #fff;
-    text-align: center;
-    padding: 120px 24px 110px;
-    border-bottom: 3px solid var(--gold);
-  }
-  .hero-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    border: 1px solid rgba(227, 193, 93, 0.4);
-    padding: 6px 16px;
-    border-radius: 30px;
-    margin-bottom: 20px;
-    background: rgba(0, 0, 0, 0.35);
-  }
-  .hero h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: #fff;
-    line-height: 1.15;
-  }
-  .hero h2 em { color: var(--gold); font-style: italic; }
-  .hero p {
-    font-size: 1.1rem;
-    max-width: 620px;
-    margin: 0 auto 32px;
-    color: #dcd6cb;
-    font-weight: 300;
-  }
-  .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  /* Stage portrait and editorial title */
+  .hero { position:relative; isolation:isolate; overflow:hidden; background:#0d0b09; color:white;
+    padding:clamp(66px,6.6vw,115px) max(6vw, (100vw - 1210px)/2); }
+  .hero::before, .hero::after { content:''; position:absolute; inset:0; z-index:-1; }
+  .hero::before { background:url('https://www.udiscovermusic.com/wp-content/uploads/2020/12/Neil-Diamond-Getty-Images-88430590-copy-1000x600.jpg') left center / auto 100% no-repeat; transform:scaleX(-1); filter:sepia(.45) saturate(.95); }
+  .hero::after { background:linear-gradient(90deg,#0e0b09 11%,#140f0c 32%,transparent 69%),linear-gradient(0deg,#0e0b09 0%,transparent 25%),radial-gradient(ellipse at 94% 5%,#d191342e,transparent 56%); }
+  .hero-badge { display:flex; align-items:center; gap:14px; color:var(--gold-light); font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:3.2px; }
+  .hero-badge::before { content:''; width:46px; height:1px; background:currentColor; }
+  .hero h2 { margin:20px 0 24px; font:600 clamp(56px,6.5vw,101px)/1.03 'Playfair Display',Georgia,serif; letter-spacing:-.045em; }
+  .hero h2 em { color:#edcb82; font-weight:500; }
+  .hero p { color:#e1d9cf; font-size:clamp(16px,1.22vw,19px); max-width:min(460px,44vw); margin-bottom:32px; line-height:1.65; }
+  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+  .hero .btn { padding:15px 23px; }
+  .hero .btn:not(.btn-outline) { background:linear-gradient(110deg,#f5d791,#d6a952); }
+  .hero .btn svg { width:16px; }
 
   /* Buttons */
   .btn {
@@ -523,7 +498,92 @@
   .gift { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:24px; padding:22px; background:var(--espresso); color:white; border-radius:14px; }
   .gift h4 { margin-right:auto; font: bold 1.3rem 'Playfair Display',serif; }
   .gift select { padding:9px; border-radius:6px; }
-  #music { scroll-margin-top:80px; }
+  :root { --gold:#d8b062; --gold-light:#f3d896; --cream:#faf6ee; }
+  body { padding-bottom:0; }
+  body:has(#player-bar.active) { padding-bottom:88px; }
+  button,input,textarea,select { font-family:inherit; }
+  header { background:#100e0c; padding:20px max(5vw, (100vw - 1260px)/2); }
+  .brand { flex-direction:row; gap:13px; align-items:center; }
+  .brand h1 { color:#f7e6c1; font-size:1.21rem; letter-spacing:2.6px; }
+  nav a { text-transform:none; letter-spacing:.15px; color:#f2ece2; font-size:.9rem; }
+  .nav-cart-btn { padding:10px 18px; gap:9px; border-radius:30px; background:transparent; }
+  #cart-count { color:#15100b; background:#edcb82; min-width:19px; padding:2px; border-radius:50%; }
+  #menu { display:none; }
+  .stats-bar { padding:26px 5%; background:#1c1713; border-block:1px solid #d6af6044; }
+  .stat-item + .stat-item { border-left:1px solid #d6af603d; }
+  .stat-item strong { font-size:2rem; line-height:1.15; margin-bottom:5px; }
+  .stat-item span { font-size:.68rem; color:#ded5c5; }
+  section { scroll-margin-top:74px; padding:65px 5%; max-width:1380px; }
+  .section-head { margin-bottom:30px; }
+  .section-head span { color:#886127; letter-spacing:3.2px; font-size:.7rem; }
+  .section-head h3 { font-size:clamp(32px,3.4vw,52px); letter-spacing:-.035em; line-height:1.15; }
+  .grid { gap:22px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .card { border-radius:12px; box-shadow:0 10px 30px #462a100c; }
+  .card-img-wrap { aspect-ratio:1; height:auto; }
+  .card-tag { z-index:1; color:#f4d392; font-size:10px; }
+  .albums .card-tag { top:auto; bottom:12px; }
+  .card:hover { box-shadow:0 20px 40px #42250922; border-color:#d5ac68; }
+  .card-footer { gap:6px; flex-wrap:wrap; }
+  .card-footer button { padding:11px 16px; font-size:.8rem; }
+  .card-body h4 { font-size:1.35rem; }
+  .card, .track, .vip-card, .cart-item, #toast, .player-now, #btc-address { overflow-wrap:anywhere; }
+  .track-info,.player-controls,.player-now,.cart-item>div:first-child,.fan-studio>* { min-width:0; }
+  .track .play-circle:disabled { opacity:.55; cursor:default; }
+  .note { display:grid; place-items:center; border:1px solid #d8b06255; color:var(--gold); height:48px; font-size:24px; border-radius:6px; }
+  #meet { padding-top:25px; }
+  #meet form { max-width:760px; padding:clamp(22px,4vw,48px); margin:auto; border:1px solid #dac7a4; border-radius:16px; background:#fffdf8; }
+  #meet p,.modal-box p { font-size:.91rem; color:#665845; margin:10px 0 18px; }
+  #meet label { display:block; font-size:.87rem; font-weight:600; margin:14px 0; }
+  #meet input,#meet textarea { display:block; width:100%; border-radius:8px; border:1px solid #d8caba; font-size:16px; padding:12px; margin-top:6px; }
+  output { display:block; color:#754b14; font-size:.9rem; margin-top:10px; }
+  .modal-box { overflow:auto; max-height:90dvh; }
+  .modal-box h3 { font:700 1.65rem 'Playfair Display',serif; }
+  .checkout-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .card-marks { display:flex; gap:8px; margin-top:14px; }
+  .card-marks span { display:grid; place-items:center; border:1px solid #d4cfc8; border-radius:5px; width:60px; height:38px; font:italic 900 17px Arial; color:#172b84; }
+  .wallet { background:#f8f3ea; border-radius:10px; padding:15px; }
+  .wallet code { display:block; margin:6px 0; user-select:all; }
+  #copy { cursor:pointer; padding:6px 10px; border:1px solid #af8a48; background:white; border-radius:6px; }
+  [hidden] { display:none!important; }
+  @media(max-width:1050px) {
+    .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #menu { display:block; color:#efdcae; border:none; background:transparent; font-size:24px; cursor:pointer; }
+    nav { position:absolute; top:100%; left:0; right:0; background:var(--espresso); display:none; padding:18px 5%; }
+    nav.open, nav a { display:block; }
+    nav a { padding:10px 0; }
+    .nav-cart-btn { margin-left:auto; margin-right:16px; }
+    .hero::before { background-position:-64px center; }
+    .hero::after { background:linear-gradient(90deg,#100c09 8%,#100c09dd 35%,transparent 78%),linear-gradient(0deg,#100c09,transparent 30%); }
+    .stats-bar { grid-template-columns:repeat(4,1fr); }
+    .stat-item { padding:0 9px; line-height:1.1; }
+  }
+  @media(max-width:760px) {
+    .brand { gap:7px; } .brand svg { width:26px; } .brand h1 { font-size:clamp(12px,3.5vw,17px); letter-spacing:1.3px; }
+    .nav-cart-btn { padding:7px 10px; gap:5px; margin-right:8px; }
+    header { padding:13px 4%; }
+    .hero { padding:clamp(220px,62vw,360px) 6% 38px; }
+    .hero::before { background-size:auto min(110vw,550px); background-position:30% top; }
+    .hero::after { background:linear-gradient(0deg,#100c09 36%,#100c09aa 53%,transparent 83%); }
+    .hero h2 { font-size:clamp(43px,11.7vw,70px); margin:15px 0; }
+    .hero-badge { font-size:.63rem; letter-spacing:2px; }
+    .hero p { max-width:450px; font-size:15px; margin-bottom:20px; }
+    .hero .btn { padding:12px; font-size:.81rem; flex:1 auto; }
+    .hero-actions { gap:8px; }
+    .stats-bar { grid-template-columns:1fr 1fr; gap:20px 0; padding:22px 2%; }
+    .stat-item:nth-child(3) { border:none; }
+    .stat-item strong { font-size:1.55rem; }
+    .stat-item span { font-size:.59rem; }
+    section { padding:38px 5%; }
+    .fan-studio { grid-template-columns:minmax(0,1fr); }
+    .vip-card { padding:14px; min-height:205px; }
+    .vip-top { flex-wrap:wrap; }
+    .track { grid-template-columns:40px 48px minmax(0,1fr); }
+    #toast { max-width:90%; right:5%; }
+    .player-now { max-width:100%; }
+    body:has(#player-bar.active) { padding-bottom:150px; }
+  }
+  @media(max-width:560px) { .grid { grid-template-columns:minmax(0,1fr); } }
+  @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; } }
   @media(max-width:700px) {
     .music-container { padding:10px; }
     .track { grid-template-columns:40px 48px 1fr; gap:10px; padding:16px 4px; }
@@ -532,7 +592,7 @@
     .track .btn { justify-self:start; }
     #player-bar { flex-direction:column; gap:6px; padding:10px; }
     .player-controls { width:100%; }
-    body { padding-bottom:145px; }
+
   }
 </style>
 </head>
@@ -540,27 +600,25 @@
 
 <header>
   <div class="brand">
+    <svg width="37" height="32" viewBox="0 0 40 34" stroke="#e4bc72" stroke-width="1.55" fill="none" aria-hidden="true"><path d="M2 11 10 2H30L38 11 20 32Z M2 11H38 M10 2 13 11 20 32 27 11 30 2 M13 11 20 2 27 11"/></svg>
     <h1>NEIL DIAMOND</h1>
-    <span>The Legacy Archive &amp; Fan Collective</span>
   </div>
-  <nav>
-    <a href="#albums">Discography</a>
-    <a href="#music">Listening Room</a>
-    <a href="#fan">VIP Pass</a>
-    <a href="#merch">Vault Merch</a>
-    <button class="nav-cart-btn" onclick="toggleCart(true)">
-      Bag (<span id="cart-count">0</span>)
-    </button>
+  <nav id="links">
+    <a href="#albums">Vinyl &amp; CDs</a><a href="#music">Listening Room</a><a href="#merch">Merch</a><a href="#fan">Fan Pass</a><a href="#meet">Meet &amp; Greet</a>
   </nav>
+  <button class="nav-cart-btn" onclick="toggleCart(true)">
+    <svg width="18" height="20" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7H17L19 20H1Z M6 9V6a4 4 0 1 1 8 0V9"/></svg>
+    Bag <span id="cart-count">0</span>
+  </button>
+  <button id="menu" aria-label="Navigation" aria-controls="links" aria-expanded="false">☰</button>
 </header>
-
 <div class="hero">
-  <div class="hero-badge">1966 – Present &bull; Over 130 Million Records Sold</div>
-  <h2>The Voice. The Songbook.<br><em>The Solitary Man.</em></h2>
-  <p>Explore remastered 180g vinyl pressings, stream 30-second song previews, and mint your serialized fan collective credential.</p>
+  <div class="hero-badge">The independent fan store</div>
+  <h2>Neil Diamond<br><em>The Collection</em></h2>
+  <p>Rediscover the songs you know by heart. Explore vinyl editions, listen to classic tracks and find tour-inspired keepsakes.</p>
   <div class="hero-actions">
-    <a href="#albums" class="btn">Browse Vinyl &amp; Editions</a>
-    <a href="#music" class="btn btn-outline">Enter Listening Room</a>
+    <a href="#albums" class="btn">Shop the collection <span aria-hidden="true">→</span></a>
+    <a href="#music" class="btn btn-outline"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Listening room</a>
   </div>
 </div>
 
@@ -574,7 +632,7 @@
 <section id="albums">
   <div class="section-head">
     <span>Remastered Catalog</span>
-    <h3>Essential Studio &amp; Live Pressings</h3>
+    <h3>Vinyl &amp; CD Editions</h3>
   </div>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filterAlbums('all', this)">All Pressings</button>
@@ -595,8 +653,8 @@
 <section id="fan">
   <div class="fan-studio">
     <div>
-      <h4>Mint Your Official Fan Pass</h4>
-      <p>Register in the global listener ledger to generate a personalized, downloadable VIP Fan Collective card complete with an embossed serial number.</p>
+      <h4>Create Your Fan Pass</h4>
+      <p>Design a souvenir pass with your name, hometown and a unique serial number. This keepsake does not grant event access.</p>
       <form id="fan-form">
         <div class="form-group">
           <label for="fan-name">Full Name on Credential</label>
@@ -656,6 +714,19 @@
   </div>
 </section>
 
+<section id="meet">
+  <div class="section-head"><span>Fan experiences</span><h3>Meet &amp; Greet</h3></div>
+  <form id="request">
+    <strong>Request a date</strong>
+    <p>This demo saves requests only in this browser. Nothing goes to the artist or management, and no booking is made. Please use sample details.</p>
+    <label>Fan name<input name="fan" required maxlength="80" pattern=".*\S.*" autocomplete="off"></label>
+    <label>Email address<input type="email" name="email" required maxlength="160" autocomplete="off"></label>
+    <label>Preferred date (optional)<input name="date" type="date"></label>
+    <label>Message<textarea name="message" required maxlength="800" rows="3"></textarea></label>
+    <button class="btn btn-dark">Save demo request</button><output></output>
+  </form>
+</section>
+
 <!-- Sticky Bottom Audio Bar -->
 <div id="player-bar">
   <div class="player-now">
@@ -691,19 +762,27 @@
 
 <!-- Checkout Modal -->
 <div class="modal" id="checkout-modal">
-  <div class="modal-box">
-    <h3 style="font-family:'Playfair Display',serif;margin-bottom:6px;">Complete Your Order</h3>
-    <p style="font-size:0.85rem;color:#666;margin-bottom:14px;">Demo checkout — no payment taken</p>
-    <form onsubmit="submitOrder(event)">
-      <div style="display:flex;gap:10px;margin-top:8px;">
-        <button type="submit" class="btn" style="flex:1;">Confirm Order (<span id="chk-amount"></span>)</button>
-        <button type="button" class="btn" style="background:#ddd;" onclick="closeCheckout()">Cancel</button>
-      </div>
-    </form>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <h3 id="checkout-title">Demo checkout · <span id="chk-amount"></span></h3>
+    <div class="card-marks" aria-label="Visa and Mastercard (display only)">
+      <span>VISA</span>
+      <span><svg viewBox="0 0 50 30" width="44" role="img" aria-label="Mastercard"><circle fill="#e2212b" cx="16" cy="15" r="14"/><circle fill="#f59d10" cx="34" cy="15" r="14"/><path fill="#ff5f00" d="M25 4.3a14 14 0 0 1 0 21.4 14 14 0 0 1 0-21.4"/></svg></span>
+    </div>
+    <p>Live Visa and Mastercard payments require a real payment processor and are not enabled.</p>
+    <div class="wallet">
+      <strong>Bitcoin (BTC)</strong>
+      <p>Demo only. Do not send funds.</p>
+      <code id="btc-address"></code>
+      <button id="copy" type="button" hidden>Copy address</button><output id="copy-result"></output>
+    </div>
+    <div class="checkout-actions">
+      <button id="complete" class="btn" onclick="submitOrder()">Complete demo checkout</button>
+      <button class="btn btn-dark" onclick="closeCheckout()">Cancel</button>
+    </div>
   </div>
 </div>
 
-<div id="toast"></div>
+<div role="status" id="toast"></div>
 
 <footer>
   <p><strong>NEIL DIAMOND — THE LEGACY ARCHIVE</strong></p>
@@ -722,7 +801,7 @@ const albums = [
     format: 'vinyl',
     badge: '180g Gatefold Vinyl',
     price: 34.99,
-    img: 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=700&q=80',
+    img: 'https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b8/61/22/b8612227-b285-30a2-d19c-226e6ff1f4b1/16UMGIM63929.rgb.jpg/600x600bb.jpg',
     desc: 'Reissued with the iconic mid-1969 addition of "Sweet Caroline" recorded at American Sound Studio in Memphis.'
   },
   {
@@ -732,7 +811,7 @@ const albums = [
     format: 'vinyl',
     badge: '180g Gold Vinyl',
     price: 36.99,
-    img: 'https://images.unsplash.com/photo-1539375665275-f9de415ef9ac?auto=format&fit=crop&w=700&q=80',
+    img: 'https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e4/23/be/e423befb-30a8-ea45-786c-4af35377f95c/06UMGIM01102.rgb.jpg/600x600bb.jpg',
     desc: 'Features the #1 hit "Cracklin’ Rosie" alongside the pioneering African-influenced suite on Side Two.'
   },
   {
@@ -742,7 +821,7 @@ const albums = [
     format: 'cd',
     badge: 'Deluxe Remaster CD',
     price: 18.99,
-    img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80',
+    img: 'https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/2b/97/66/2b97669c-586d-9c70-fa83-8f3ba21f8b04/07UMGIM08306.rgb.jpg/600x600bb.jpg',
     desc: 'Includes "Song Sung Blue" and "Play Me" with 24-bit abbey road remastering and expanded liner notes.'
   },
   {
@@ -752,12 +831,12 @@ const albums = [
     format: 'vinyl',
     badge: 'Double LP Live',
     price: 44.99,
-    img: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=80',
+    img: 'https://www.neildiamond.com/wp-content/uploads/sites/2249/2023/03/Neil-Diamond_1973_Hot-August-Night-compressed.jpg',
     desc: 'Recorded August 24, 1972 at the Greek Theatre in Los Angeles. Widely hailed as one of rock’s greatest live albums.'
   }
 ];
 
-const merch = [
+const defaultMerch = [
   {
     id: 'm1',
     title: '1972 Greek Theatre Raglan Tee',
@@ -792,7 +871,7 @@ const merch = [
   }
 ];
 
-const tracks = [
+const defaultTracks = [
   {"id": "song1469586793", "title": "Sweet Caroline", "album": "All-Time Greatest Hits (Deluxe Version)", "year": "1969", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/46/dc/ef46dc23-467a-7a23-aefb-c3baf4ccdbbc/14UMGIM25084.rgb.jpg/100x100bb.jpg"},
   {"id": "song1440892172", "title": "Forever in Blue Jeans", "album": "You Don't Bring Me Flowers", "year": "1978", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/15/33/621533da-5bf2-3564-9567-2dea55af61a4/14UMGIM19534.rgb.jpg/100x100bb.jpg"},
   {"id": "song1440888702", "title": "America", "album": "The Jazz Singer", "year": "1980", "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/48/14/b5/4814b557-1306-e619-e9b5-3c40a1b32573/14UMGIM26241.rgb.jpg/100x100bb.jpg"},
@@ -810,7 +889,11 @@ const tracks = [
 /* ---------- UTILITIES ---------- */
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch { showToast('Unable to save. Enable browser storage or free some space.'); return false; }
+  },
+  list(k) { const items = this.get(k, []); return Array.isArray(items) ? items : []; }
 };
 
 function showToast(msg) {
@@ -824,6 +907,18 @@ function showToast(msg) {
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
+
+/* Local entries supplement the built-in catalog, never replace its defaults. */
+let tracks, merch;
+function readCatalog() {
+  const valid = item => item && /^local-[a-f0-9-]{36}$/.test(item.id) &&
+    typeof item.title === 'string' && Number.isFinite(item.price) && item.price > 0;
+  merch = store.list('nd_merch').filter(item => valid(item) &&
+    /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(item.img)).concat(defaultMerch);
+  tracks = store.list('nd_tracks').filter(item => valid(item) && /^https:\/\//.test(item.url))
+    .map(item => ({...item, album:'Fan collection', year:'Preview'})).concat(defaultTracks);
+}
+readCatalog();
 
 /* ---------- RENDER CATALOG ---------- */
 function renderAlbums(filter = 'all') {
@@ -857,8 +952,8 @@ function renderMerch() {
   document.getElementById('merch-grid').innerHTML = merch.map(m => `
     <div class="card">
       <div class="card-img-wrap">
-        <span class="card-tag">${m.badge}</span>
-        <img src="${m.img}" alt="${escapeHtml(m.title)}" loading="lazy">
+        <span class="card-tag">${escapeHtml(m.badge)}</span>
+        <img src="${escapeHtml(m.img)}" alt="${escapeHtml(m.title)}" loading="lazy">
       </div>
       <div class="card-body">
         <h4>${escapeHtml(m.title)}</h4>
@@ -881,12 +976,12 @@ const byId = id => document.getElementById(id);
 function renderMusic() {
   byId('music-box').innerHTML = tracks.map(t => `
     <div class="track" id="row-${t.id}">
-      <button class="play-circle" disabled aria-label="Play ${escapeHtml(t.title)}" onclick="startTrack('${t.id}')">▶</button>
-      <img width="54" height="54" src="${escapeHtml(t.art)}" alt="">
+      <button class="play-circle" ${t.url ? '' : 'disabled'} aria-label="Play ${escapeHtml(t.title)}" onclick="startTrack('${t.id}')">▶</button>
+      ${t.art ? `<img width="54" height="54" src="${escapeHtml(t.art)}" alt="">` : '<span class="note" aria-hidden="true">♫</span>'}
       <div class="track-info">
         <strong>${escapeHtml(t.title)}</strong>
-        <span>${escapeHtml(t.album)} · ${t.year}</span>
-        <small style="display:block;color:#e5c66b">Loading preview…</small>
+        <span>${escapeHtml(t.album)} · ${escapeHtml(t.year)}</span>
+        <small style="display:block;color:#e5c66b">${t.url ? '' : 'Loading preview…'}</small>
       </div>
       <span class="track-year">$${t.price.toFixed(2)}</span>
       <button class="btn" onclick="addProduct('${t.id}')">Add to cart</button>
@@ -902,7 +997,7 @@ async function loadPreviews() {
   } catch {
     showToast('Previews unavailable. Please refresh to try again.');
   }
-  for (const track of tracks) {
+  for (const track of defaultTracks) {
     const song = results.find(s => 'song' + s.trackId === track.id) ||
       results.find(s => s.trackName.split(' (')[0] === track.title);
     const row = byId('row-' + track.id);
@@ -920,7 +1015,7 @@ function startTrack(id) {
     audio.pause();
     currentTrack = next;
     // Apple's clips can exceed 30s. Request only the first 30 seconds of playback.
-    audio.src = next.url + '#t=0,30';
+    audio.src = next.url.split('#')[0] + '#t=0,30';
     byId('player-bar').classList.add('active');
     byId('player-title').textContent = next.title;
     byId('player-album').textContent = `${next.album} (${next.year})`;
@@ -1068,7 +1163,12 @@ function downloadCardPng() {
 }
 
 /* ---------- SHOPPING BAG ---------- */
-let cart = store.get('nd_cart_v2', []);
+function readBag() {
+  const products = [...tracks, ...albums, ...merch];
+  return store.list('nd_cart_v2').filter(i => i && Number.isSafeInteger(i.qty) && i.qty > 0 &&
+    (products.some(p => p.id === i.id) || /^gift(25|50|100)$/.test(i.id)));
+}
+let cart = readBag();
 
 function addProduct(id) {
   const product = [...tracks, ...albums, ...merch].find(item => item.id === id);
@@ -1106,8 +1206,8 @@ function clearCart() {
   saveAndRenderCart();
 }
 
-function saveAndRenderCart() {
-  store.set('nd_cart_v2', cart);
+function saveAndRenderCart(save = true) {
+  if (save) store.set('nd_cart_v2', cart);
   const count = cart.reduce((s, i) => s + i.qty, 0);
   document.getElementById('cart-count').textContent = count;
   document.getElementById('cart-total').textContent = '$' + cartTotal();
@@ -1139,6 +1239,7 @@ function toggleCart(open) {
 
 function openCheckout() {
   if (!cart.length) { showToast('Your bag is empty.'); return; }
+  refreshWallet();
   document.getElementById('chk-amount').textContent = '$' + cartTotal();
   toggleCart(false);
   document.getElementById('checkout-modal').classList.add('open');
@@ -1148,19 +1249,76 @@ function closeCheckout() {
   document.getElementById('checkout-modal').classList.remove('open');
 }
 
-function submitOrder(e) {
-  e.preventDefault();
+function submitOrder() {
   clearCart();
   closeCheckout();
   showToast('Demo checkout — no payment taken');
 }
+
+function refreshWallet() {
+  const address = store.get('nd_wallet','');
+  byId('btc-address').textContent = address || 'No Bitcoin address configured.';
+  byId('copy').hidden = !address;
+  byId('copy-result').textContent = '';
+}
+byId('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(byId('btc-address').textContent);
+    byId('copy-result').textContent = 'Address copied.';
+  } catch {
+    byId('copy-result').textContent = 'Select the address above to copy it manually.';
+  }
+};
+byId('request').onsubmit = event => {
+  event.preventDefault();
+  const form = event.target;
+  const data = new FormData(form);
+  const status = form.querySelector('output');
+  const request = {id:crypto.randomUUID(), name:data.get('fan').trim(), email:data.get('email').trim(),
+    message:data.get('message').trim(), date:data.get('date')};
+  if (!request.message) { status.textContent = 'Enter a message.'; return; }
+  if (!store.set('nd_requests', [request, ...store.list('nd_requests')])) {
+    status.textContent = 'Request not saved. Check browser storage.';
+    return;
+  }
+  form.reset();
+  status.textContent = 'Demo request saved in this browser. No booking was made.';
+};
+function menu(open) {
+  byId('links').classList.toggle('open',open);
+  byId('menu').setAttribute('aria-expanded',String(open));
+}
+byId('menu').onclick = () => menu(!byId('links').classList.contains('open'));
+byId('links').onclick = () => menu(false);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { menu(false); toggleCart(false); closeCheckout(); }
+});
+window.addEventListener('storage', event => {
+  if (!event.key || event.key === 'nd_wallet') refreshWallet();
+  if (['nd_merch','nd_tracks',null].includes(event.key)) {
+    readCatalog();
+    renderMerch();
+    renderMusic();
+    if (currentTrack && !tracks.some(t => t.id === currentTrack.id)) {
+      audio.pause();
+      currentTrack = null;
+      byId('player-bar').classList.remove('active');
+    }
+    syncButtons();
+  }
+  if (['nd_cart_v2','nd_merch','nd_tracks',null].includes(event.key)) {
+    cart = readBag();
+    saveAndRenderCart(false);
+    closeCheckout();
+  }
+});
 
 /* ---------- INIT ---------- */
 renderAlbums();
 renderMerch();
 renderMusic();
 loadPreviews();
-saveAndRenderCart();
+saveAndRenderCart(false);
 </script>
 </body>
 </html>

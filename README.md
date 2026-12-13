@@ -1,12 +1,22 @@
-# Neil Diamond fan store
+# Neil Diamond fan collection
 
-Static educational demo. The Listening Room loads iTunes previews at runtime and limits playback to 30 seconds. Availability depends on Apple and the visitor’s network. Prices are illustrative. The bag is stored in the browser; checkout takes no payment and issues no downloads, gift codes or orders.
+Independent educational demo. Plain HTML, CSS and JavaScript; no build, payment SDK, database or server functions.
 
-### Deploy to Cloudflare Pages
+### Try the store desk
 
-1. Put `index.html` at the root of your GitHub repository on `main`.
-2. In Cloudflare, open **Workers & Pages → Create application → Pages → Connect to Git**. Authorize GitHub and choose that repository.
-3. Set production branch to `main`, framework preset to **None**, leave the build command empty, and set the build output directory to `/`.
-4. Choose **Save and Deploy**. Open the Pages URL and test a preview and the bag.
+Open `/admin` directly on the same site as the store. Default demo passcode: **`Encore1969`**. The storefront has no sign-in or link to the desk. The passcode is in the page source and is **not security**. Anyone with browser access can inspect or change the data. Do not use real personal information.
 
-No build tools, environment variables or tokens belong in the site.
+- Add clothing and accessories with a public HTTPS image or a JPG, PNG or WebP up to 1 MB. Uploaded images are stored as data URLs. If storage fills up, remove a previous addition or use an image link.
+- Add a track with an authorized direct HTTPS audio link. The player limits playback to 30 seconds. Default Apple/iTunes previews require a connection and may be unavailable in some regions. Added items appear before the built-in products and tracks.
+- Set a **public** Bitcoin address or save an empty field to remove it. The checkout displays the address for copying only. Never enter private keys or send funds. Card symbols are illustrative only. There is no card entry, charge, order, gift code or fulfillment. Real payments require a payment processor and a secure backend.
+- Save a sample Meet & Greet request in the store. Open the desk to view or remove it. No messages or reservations are sent.
+
+### Where changes live
+
+`localStorage` belongs to one browser profile and one site origin. Open the store and desk on the same hostname, browser and device. Other visitors **will not** see your additions or address, and you **will not** see requests from other browsers. Preview and production domains have separate data. Clearing site data removes the bag, additions, requests and settings. Real multi-user use requires a backend, database, access controls and proper authentication.
+
+### Cloudflare Pages
+
+Connect this GitHub repository with `main` as the production branch. Select **None** for the framework, leave the build command blank and serve the repository root (`/`). `_redirects` rewrites `/admin` to `admin.html`. No secrets are needed on the site.
+
+Photography: [Neil Diamond concert photo, Getty Images via uDiscover Music](https://www.udiscovermusic.com/news/neil-diamond-sweet-caroline-fan-video/). Cover art: Apple/iTunes and [Neil Diamond's music catalog](https://www.neildiamond.com/music/). Merchandise photography: Unsplash. Obtain the necessary permissions before any commercial use.
