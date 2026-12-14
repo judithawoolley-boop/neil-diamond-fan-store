@@ -908,13 +908,28 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
-/* Local entries supplement the built-in catalog, never replace its defaults. */
+/* Local entries supplement the built-in catalog. The store desk can also
+   delete or replace built-in merch items: overrides live in
+   nd_builtin_merch as { hidden: [ids], edits: { id: {title, price, img} } }. */
 let tracks, merch;
 function readCatalog() {
   const valid = item => item && /^local-[a-f0-9-]{36}$/.test(item.id) &&
     typeof item.title === 'string' && Number.isFinite(item.price) && item.price > 0;
+  const overrides = store.get('nd_builtin_merch', {});
+  const hidden = Array.isArray(overrides?.hidden) ? overrides.hidden : [];
+  const edits = overrides?.edits && typeof overrides.edits === 'object' ? overrides.edits : {};
+  const builtins = defaultMerch.filter(item => !hidden.includes(item.id)).map(item => {
+    const edit = edits[item.id];
+    if (!edit) return item;
+    return {
+      ...item,
+      title: typeof edit.title === 'string' && edit.title.trim() ? edit.title : item.title,
+      price: Number.isFinite(edit.price) && edit.price > 0 ? edit.price : item.price,
+      img: /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(edit.img || '') ? edit.img : item.img
+    };
+  });
   merch = store.list('nd_merch').filter(item => valid(item) &&
-    /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(item.img)).concat(defaultMerch);
+    /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(item.img)).concat(builtins);
   tracks = store.list('nd_tracks').filter(item => valid(item) && /^https:\/\//.test(item.url))
     .map(item => ({...item, album:'Fan collection', year:'Preview'})).concat(defaultTracks);
 }
@@ -1295,7 +1310,7 @@ document.addEventListener('keydown', event => {
 });
 window.addEventListener('storage', event => {
   if (!event.key || event.key === 'nd_wallet') refreshWallet();
-  if (['nd_merch','nd_tracks',null].includes(event.key)) {
+  if (['nd_merch','nd_tracks','nd_builtin_merch',null].includes(event.key)) {
     readCatalog();
     renderMerch();
     renderMusic();
@@ -1306,7 +1321,7 @@ window.addEventListener('storage', event => {
     }
     syncButtons();
   }
-  if (['nd_cart_v2','nd_merch','nd_tracks',null].includes(event.key)) {
+  if (['nd_cart_v2','nd_merch','nd_tracks','nd_builtin_merch',null].includes(event.key)) {
     cart = readBag();
     saveAndRenderCart(false);
     closeCheckout();
