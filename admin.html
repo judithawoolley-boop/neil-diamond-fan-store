@@ -28,7 +28,16 @@ button:hover{background:#56361b}button:disabled{opacity:.55}
 output{display:block;margin-top:10px;color:#805400;font-weight:600}
 article{border-top:1px solid #dfd4c4;padding:13px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 article button{font-size:13px;margin:8px 0 0;padding:7px 10px}
-#inbox,#payments{grid-column:1/-1}
+#inbox,#payments,#builtins{grid-column:1/-1}
+#builtins article{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;white-space:normal}
+#builtins img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid #e3d9c9;background:#f7efe0}
+#builtins .builtin-main{flex:1 1 240px;min-width:0}
+#builtins .builtin-actions{display:flex;gap:8px;flex-wrap:wrap}
+#builtins .builtin-actions button{margin-top:8px}
+#builtins .status{background:#f7efe0;border-radius:40px;padding:5px 12px;font-size:13px;color:#664513;display:inline-block;margin-top:6px}
+#builtins .status.deleted{background:#f3ded7;color:#7c2d12}
+#builtins .status.replaced{background:#e7ecd8;color:#3f5212}
+#builtins form{flex:1 1 100%;border-top:1px dashed #dfd4c4;padding-top:6px}
 #payments article{display:flex;gap:12px;align-items:center;flex-wrap:wrap;white-space:normal}
 #payments strong{background:#231b16;color:#f8d685;padding:10px 14px;border-radius:8px;min-width:186px}
 #payments b{margin-right:auto;font-variant-numeric:tabular-nums}
@@ -81,7 +90,12 @@ article button{font-size:13px;margin:8px 0 0;padding:7px 10px}
           <button>Save address</button><output></output>
         </form>
       </section>
-      <section><h2>Catalog additions</h2><p>Built-in items stay in the store.</p><div id="added"></div></section>
+      <section><h2>Catalog additions</h2><p>Items you add here. Built-in landing-page items are managed below.</p><div id="added"></div></section>
+      <section id="builtins">
+        <h2>Landing page clothes (built-in)</h2>
+        <p>These are the built-in Vault Collection items on the landing page. Delete one to remove it from the storefront, or replace its name, price and image. Restore brings the original back. Changes apply in this browser on this site, like everything else on this desk.</p>
+        <div id="builtin-list"></div>
+      </section>
       <section id="payments">
         <h2>Card payments</h2>
         <p>Illustrative records only. These examples are fictional, not customer transactions. No processor is connected and no payments have been taken.</p>
@@ -97,6 +111,148 @@ const $ = id => document.getElementById(id);
 const read = key => JSON.parse(localStorage.getItem(key) || '[]');
 const write = (key, data) => localStorage.setItem(key, JSON.stringify(data));
 const message = (form, text) => form.querySelector('output').textContent = text;
+/* Built-in landing-page merch. Keep in sync with defaultMerch in index.html.
+   Desk overrides are stored in nd_builtin_merch as
+   { hidden: [ids], edits: { id: {title, price, img} } } and applied by the storefront. */
+const BUILTIN_MERCH = [
+  {id:'m1', title:'1972 Greek Theatre Raglan Tee', price:32.00, img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80'},
+  {id:'m2', title:'Sequined Stage Edition Hoodie', price:64.00, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80'},
+  {id:'m3', title:'Solitary Man Lyric Lithograph Set', price:28.00, img:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80'},
+  {id:'m4', title:'Brass & Enamel Guitar Pin Set', price:16.50, img:'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=80'}
+];
+const builtinOverrides = () => {
+  try {
+    const data = JSON.parse(localStorage.getItem('nd_builtin_merch') || '{}');
+    return {hidden: Array.isArray(data.hidden) ? data.hidden : [], edits: data.edits && typeof data.edits === 'object' ? data.edits : {}};
+  } catch { return {hidden: [], edits: {}}; }
+};
+const saveBuiltinOverrides = data => write('nd_builtin_merch', data);
+function renderBuiltins() {
+  const list = $('builtin-list');
+  list.textContent = '';
+  const {hidden, edits} = builtinOverrides();
+  for (const item of BUILTIN_MERCH) {
+    const edit = edits[item.id];
+    const deleted = hidden.includes(item.id);
+    const effective = {
+      title: edit && typeof edit.title === 'string' && edit.title.trim() ? edit.title : item.title,
+      price: edit && Number.isFinite(edit.price) && edit.price > 0 ? edit.price : item.price,
+      img: edit && /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(edit.img || '') ? edit.img : item.img
+    };
+    const row = document.createElement('article');
+    const thumb = document.createElement('img');
+    thumb.src = effective.img;
+    thumb.alt = '';
+    const main = document.createElement('div');
+    main.className = 'builtin-main';
+    const heading = document.createElement('strong');
+    heading.textContent = `${effective.title} · $${effective.price.toFixed(2)}`;
+    main.append(heading);
+    if (edit || deleted) {
+      const original = document.createElement('div');
+      original.textContent = `Original: ${item.title} · $${item.price.toFixed(2)}`;
+      main.append(original);
+    }
+    const status = document.createElement('span');
+    status.className = 'status' + (deleted ? ' deleted' : edit ? ' replaced' : '');
+    status.textContent = deleted ? 'Deleted from landing page' : edit ? 'Replaced on landing page' : 'Live on landing page';
+    main.append(document.createElement('br'), status);
+    const actions = document.createElement('div');
+    actions.className = 'builtin-actions';
+    const replace = document.createElement('button');
+    replace.type = 'button';
+    replace.textContent = 'Replace / edit';
+    actions.append(replace);
+    if (!deleted) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = 'Delete from landing page';
+      del.onclick = () => {
+        if (!confirm(`Delete “${effective.title}” from the landing page in this browser? You can restore it here later.`)) return;
+        const data = builtinOverrides();
+        if (!data.hidden.includes(item.id)) data.hidden.push(item.id);
+        saveBuiltinOverrides(data);
+        refresh();
+      };
+      actions.append(del);
+    }
+    if (deleted || edit) {
+      const restore = document.createElement('button');
+      restore.type = 'button';
+      restore.textContent = 'Restore original';
+      restore.onclick = () => {
+        const data = builtinOverrides();
+        data.hidden = data.hidden.filter(id => id !== item.id);
+        delete data.edits[item.id];
+        saveBuiltinOverrides(data);
+        refresh();
+      };
+      actions.append(restore);
+    }
+    main.append(actions);
+    row.append(thumb, main);
+    replace.onclick = () => {
+      row.querySelector('form')?.remove();
+      const form = document.createElement('form');
+      const makeField = (labelText, input) => {
+        const label = document.createElement('label');
+        label.textContent = labelText;
+        label.append(input);
+        return label;
+      };
+      const titleInput = document.createElement('input');
+      titleInput.name = 'title'; titleInput.required = true; titleInput.maxLength = 90; titleInput.value = effective.title;
+      const priceInput = document.createElement('input');
+      priceInput.name = 'price'; priceInput.type = 'number'; priceInput.min = '0.01'; priceInput.max = '99999.99'; priceInput.step = '0.01'; priceInput.required = true; priceInput.value = effective.price;
+      const imageInput = document.createElement('input');
+      imageInput.name = 'image'; imageInput.type = 'url'; imageInput.placeholder = 'Secure link (HTTPS)'; imageInput.pattern = 'https:/{2}.+';
+      if (effective.img.startsWith('https://')) imageInput.value = effective.img;
+      const photoInput = document.createElement('input');
+      photoInput.name = 'photo'; photoInput.type = 'file'; photoInput.accept = 'image/jpeg,image/png,image/webp';
+      const note = document.createElement('p');
+      note.textContent = effective.img.startsWith('data:')
+        ? 'This item currently uses an uploaded image. Leave both image fields empty to keep it, or choose a new image to replace it.'
+        : 'Leave the image fields as they are to keep the current image.';
+      const save = document.createElement('button');
+      save.textContent = 'Save replacement';
+      const cancel = document.createElement('button');
+      cancel.type = 'button'; cancel.textContent = 'Cancel';
+      cancel.onclick = () => form.remove();
+      const output = document.createElement('output');
+      form.append(
+        makeField('Product name', titleInput),
+        makeField('Price (USD)', priceInput),
+        makeField('Image URL', imageInput),
+        makeField('Or choose an image (up to 1 MB)', photoInput),
+        note, save, cancel, output
+      );
+      form.onsubmit = async event => {
+        event.preventDefault();
+        save.disabled = true;
+        try {
+          const title = titleInput.value.trim();
+          const price = Number(priceInput.value);
+          if (!title) throw Error('Enter a product name.');
+          if (!Number.isFinite(price) || price <= 0) throw Error('Enter a price above zero.');
+          const photo = photoInput.files[0];
+          const img = photo && photo.size ? await fileImage(photo) : (imageInput.value.trim() || effective.img);
+          if (!/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(img)) throw Error('Enter a secure image URL or choose a file.');
+          const data = builtinOverrides();
+          data.edits[item.id] = {title, price, img};
+          data.hidden = data.hidden.filter(id => id !== item.id);
+          saveBuiltinOverrides(data);
+          refresh();
+        } catch (error) {
+          output.textContent = error instanceof DOMException ? 'Could not save. Enable browser storage or free some space.' : error.message;
+          save.disabled = false;
+        }
+      };
+      row.append(form);
+      titleInput.focus();
+    };
+    list.append(row);
+  }
+}
 $('unlock').onsubmit = event => {
   event.preventDefault();
   if ($('passcode').value !== 'Encore1969') return message(event.target, 'Incorrect passcode.');
@@ -130,10 +286,11 @@ function refresh() {
     }
     if (!$('added').children.length) $('added').textContent = 'No additions yet.';
     if (!$('entries').children.length) $('entries').textContent = 'No requests yet.';
+    renderBuiltins();
   } catch { $('entries').textContent = 'Browser storage unavailable or unreadable.'; }
 }
 window.addEventListener('storage', e => {
-  if (['nd_merch','nd_tracks','nd_requests','nd_wallet',null].includes(e.key)) refresh();
+  if (['nd_merch','nd_tracks','nd_requests','nd_wallet','nd_builtin_merch',null].includes(e.key)) refresh();
 });
 function fileImage(file) {
   if (file.size > 1000000 || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw Error('Choose a JPG, PNG or WebP up to 1 MB.');
